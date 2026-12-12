@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AkarBelajar — Find the root, not just the wrong answer</title>
+<meta name="description" content="A misconception-first diagnostic that maps why a learner is stuck, repairs the missing prerequisite, and retests with an isomorphic question. Works offline, no account.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="AkarBelajar home"><span class="brand-mark" aria-hidden="true">🌱</span> Akar<strong>Belajar</strong></a>
+  <nav aria-label="Sections">
+    <a href="#diagnostic">Diagnostic</a><a href="#map">Root map</a><a href="#lab">Evaluation lab</a><a href="#plan">Plan</a>
+  </nav>
+  <button id="langBtn" class="ghost" type="button">Bahasa Indonesia</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">ConstructEd 2026 · Understand &amp; Diagnose</p>
+      <h1 data-i18n="h1">A wrong answer is a symptom.<br><span>Find the root.</span></h1>
+      <p class="lede" data-i18n="lede">Most quizzes tell a learner <em>that</em> they are wrong. AkarBelajar reads <em>which</em> wrong answer they chose, names the misconception behind it, walks back to the missing prerequisite, repairs it in three minutes, then retests with a fresh question that cannot be memorised.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#diagnostic" data-i18n="start">Start the 8-question diagnostic</a>
+        <button class="btn" id="demoBtn" type="button" data-i18n="demo">Watch a worked example</button>
+      </div>
+      <ul class="trust">
+        <li data-i18n="t1">Works offline in the browser</li>
+        <li data-i18n="t2">No account, no data leaves the device</li>
+        <li data-i18n="t3">Built for learners returning after years away from school</li>
+      </ul>
+    </div>
+    <aside class="hero-card" aria-label="Why this problem matters">
+      <p class="stat">53%</p>
+      <p data-i18n="stat">of Indonesian children at late primary age were not proficient in reading in the latest pre-COVID data reported by the World Bank / UNESCO-UIS Learning Poverty brief (April 2024).</p>
+      <p class="small" data-i18n="stat2">Years later, many of those children are workers and parents. A score of “4/10” does not tell them where to restart. A root map does.</p>
+      <div class="mini-graph" aria-hidden="true">
+        <span class="node n1">part–whole</span><span class="edge e1"></span>
+        <span class="node n2 hot">equivalence</span><span class="edge e2"></span>
+        <span class="node n3">percent base</span><span class="edge e3"></span>
+        <span class="node n4">pay &amp; discounts</span>
+      </div>
+      <p class="small muted" data-i18n="mini">Example: “20% off, then 10% off = 30% off” is not carelessness — it is a missing percent-base prerequisite.</p>
+    </aside>
+  </section>
+
+  <section id="diagnostic" class="panel">
+    <div class="section-head">
+      <div><p class="eyebrow" data-i18n="dEyebrow">Step 1 · Diagnose</p><h2 data-i18n="dH">Eight questions, each wrong answer means something</h2></div>
+      <div class="progress-wrap"><span id="progressLabel">0 / 8</span><div class="progress"><div id="progressBar"></div></div></div>
+    </div>
+    <div id="quizCard" class="quiz-card"></div>
+  </section>
+
+  <section id="map" class="panel">
+    <div class="section-head"><div><p class="eyebrow" data-i18n="mEyebrow">Step 2 · See the root</p><h2 data-i18n="mH">Your prerequisite root map</h2></div>
+    <button class="btn" id="exportBtn" type="button" data-i18n="export">Export my report (.json)</button></div>
+    <div id="mapWrap" class="map-wrap"></div>
+    <div id="diagnosis" class="diagnosis"></div>
+  </section>
+
+  <section id="repair" class="panel">
+    <div class="section-head"><div><p class="eyebrow" data-i18n="rEyebrow">Step 3 · Repair &amp; retest</p><h2 data-i18n="rH">A three-minute repair, then a question you have never seen</h2></div></div>
+    <div id="repairWrap"></div>
+  </section>
+
+  <section id="lab" class="panel lab">
+    <div class="section-head"><div><p class="eyebrow" data-i18n="lEyebrow">Evaluation lab · honest simulation</p><h2 data-i18n="lH">How we will know it works — before claiming it does</h2></div>
+    <button class="btn primary" id="simBtn" type="button" data-i18n="runSim">Run simulated cohort (n=240)</button></div>
+    <p class="notice" data-i18n="simNotice">⚠️ Everything in this lab is a clearly-labelled simulation with stated assumptions. It is a measurement instrument ready for a real pilot — not evidence from real learners, and we never present it as such.</p>
+    <div id="simOut" class="sim-out"></div>
+    <div class="grid3">
+      <article><h3 data-i18n="eval1h">Primary outcome</h3><p data-i18n="eval1">Misconception recurrence on isomorphic retest items 7 days later — not the same questions, so memorisation cannot inflate the result.</p></article>
+      <article><h3 data-i18n="eval2h">Guardrail metrics</h3><p data-i18n="eval2">Confidence calibration (sure-but-wrong rate), time-to-repair, and abandonment by question position, split by device class.</p></article>
+      <article><h3 data-i18n="eval3h">Pilot design</h3><p data-i18n="eval3">30–50 adult learners via a community learning centre, pre/post with counterbalanced item forms, teacher review of every diagnosis label before any scale-up.</p></article>
+    </div>
+  </section>
+
+  <section id="plan" class="panel">
+    <p class="eyebrow" data-i18n="pEyebrow">Depth of planning</p><h2 data-i18n="pH">From prototype to classroom</h2>
+    <ol class="roadmap">
+      <li><strong data-i18n="rm1h">Now (this prototype)</strong><span data-i18n="rm1">Fractions → percent → pay/discounts graph, 8 diagnostic items, repair + isomorphic retest, offline, bilingual EN/ID.</span></li>
+      <li><strong data-i18n="rm2h">Pilot (month 1–2)</strong><span data-i18n="rm2">Validate misconception labels with two Indonesian maths teachers; calibrate item difficulty; add reading-comprehension graph.</span></li>
+      <li><strong data-i18n="rm3h">Expand (month 3–6)</strong><span data-i18n="rm3">Teacher dashboard aggregating class root maps (on-device first), printable repair cards for low-connectivity rooms, more subjects as graphs — the engine is subject-agnostic.</span></li>
+      <li><strong data-i18n="rm4h">Risks we name</strong><span data-i18n="rm4">A wrong label can mislead, so every diagnosis shows its evidence and a “this doesn’t fit me” escape. Simulation is never marketed as results.</span></li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <p>AkarBelajar · Built for ConstructEd 2026 (LeapOn) · AI coding assistance used and disclosed, as the rules encourage · Source data stays on your device.</p>
+  <p class="small">Problem statistic: World Bank / UNESCO-UIS, <em>Indonesia Learning Poverty Brief</em>, April 2024 (latest pre-COVID data).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
